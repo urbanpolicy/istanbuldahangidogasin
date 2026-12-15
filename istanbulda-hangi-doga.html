@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>İstanbul’da hangi doğasın?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#c9f23b;--ink:#173010;--moss:#2d5a1b;--card:#e4f98f;--line:#173010;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10200b;--ink:#d8f56a;--moss:#8fc447;--card:#183010;--line:#d8f56a}}
+:root[data-theme="dark"]{--bg:#10200b;--ink:#d8f56a;--moss:#8fc447;--card:#183010;--line:#d8f56a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Instrument Sans',system-ui,sans-serif;line-height:1.5;min-height:100vh}
+main{max-width:640px;margin:0 auto;padding:28px 20px 56px}
+h1,h2,.q{font-family:'Newsreader',Georgia,serif;font-weight:400;line-height:1.12;margin:0}
+h1{font-size:clamp(2.6rem,11vw,4.4rem);letter-spacing:-.02em}
+h1 em{font-style:italic}
+.lead{font-size:1.1rem;max-width:36ch;margin:20px 0 28px}
+button{font:inherit;color:inherit;cursor:pointer}
+.go{background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:14px 28px;font-weight:600;font-size:1.05rem}
+.go:focus-visible,.opt:focus-visible,.sec:focus-visible{outline:3px solid var(--moss);outline-offset:3px}
+.crack{width:100%;height:90px;display:block;margin:6px 0 0}
+.track{height:56px;margin:0 0 14px}
+.track svg{width:100%;height:100%;overflow:visible}
+.meta{font-size:.9rem;opacity:.8;margin-bottom:12px}
+.q{font-size:clamp(1.55rem,6vw,2.1rem);margin-bottom:20px;min-height:2.6em}
+.opt{display:block;width:100%;text-align:left;background:transparent;border:1.5px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:10px;font-size:1.02rem;transition:background .15s,color .15s}
+.opt:hover:not(:disabled){background:var(--ink);color:var(--bg)}
+.opt:disabled{cursor:default;opacity:.45}
+.opt.sel{opacity:1;background:var(--ink);color:var(--bg)}
+#back{margin-bottom:12px;padding:7px 16px;font-size:.9rem}
+.lang{display:flex;gap:8px;justify-content:flex-end;margin-bottom:8px}
+.lang .sec{padding:5px 14px;font-size:.85rem}
+.lang .on{background:var(--ink);color:var(--bg)}
+.fact{border:1.5px dashed var(--line);border-radius:6px 28px 6px 28px;padding:16px 20px;margin:16px 0 14px;font-size:.98rem}
+.fact b{font-family:'Newsreader',Georgia,serif;font-style:italic;font-weight:600;font-size:1.05rem;display:block;margin-bottom:4px}
+.fact small{opacity:.8;display:block;margin-top:6px}
+.stats{border:1.5px dashed var(--line);border-radius:6px 28px 6px 28px;padding:16px 20px;margin:16px 0 4px;font-size:.98rem}
+.stats b{display:block;font-family:'Newsreader',Georgia,serif;font-style:italic;font-size:1.1rem;margin-bottom:6px}
+.stats p{margin:0 0 6px}
+.res{background:var(--ink);color:var(--bg);border-radius:6px 44px 6px 44px;padding:34px 26px 30px}
+.res h2{font-size:clamp(2.1rem,8.5vw,3.2rem);letter-spacing:-.015em}
+.res .tag{font-style:italic;font-family:'Newsreader',Georgia,serif;font-size:1.25rem;margin:8px 0 20px}
+.res p{margin:0 0 14px;max-width:60ch}
+.res h3{font-family:'Newsreader',Georgia,serif;font-weight:600;font-size:1.05rem;margin:20px 0 4px;font-style:italic}
+.ax{margin:16px 0 8px;font-size:.84rem}
+.ax div.r{display:flex;justify-content:space-between;margin-top:8px}
+.ax .bar{position:relative;height:6px;border-radius:3px;background:color-mix(in srgb,var(--bg) 28%,transparent);margin:3px 0 6px}
+.ax .bar i{position:absolute;left:0;top:0;height:100%;border-radius:3px;background:var(--bg)}
+.ax .bar b{position:absolute;top:-5px;width:14px;height:14px;border-radius:50%;background:var(--bg);transform:translateX(-50%)}
+.last{border-top:1.5px dashed var(--bg);padding-top:16px;margin-top:20px;font-family:'Newsreader',Georgia,serif;font-size:1.15rem}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.sec{background:transparent;border:1.5px solid var(--line);border-radius:999px;padding:11px 22px;font-weight:600}
+.foot{font-size:.8rem;opacity:.8;margin-top:26px;max-width:58ch}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<div class="lang"><button class="sec" id="l-tr" aria-label="Türkçe">TR</button><button class="sec" id="l-en" aria-label="English">EN</button></div>
+<section id="intro">
+<svg class="crack" viewBox="0 0 600 90" aria-hidden="true"><path d="M0 70 L90 66 L130 74 L210 64 L260 72 L340 62" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="7 6" stroke-linecap="round"/><path d="M340 62 C 360 40, 372 28, 372 8 M372 30 C 392 24, 404 24, 418 12 M372 36 C 356 30, 346 32, 336 22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+<h1 id="h1"></h1>
+<p class="lead" id="lead"></p>
+<button class="go" id="start"></button>
+<p class="foot" id="foot0"></p>
+</section>
+<section id="quiz" hidden>
+<div class="track" aria-hidden="true"><svg viewBox="0 0 600 56" preserveAspectRatio="none"><path d="M0 46 H600" stroke="currentColor" stroke-width="2.5" stroke-dasharray="7 6" fill="none" opacity=".55"/><path id="grown" d="M0 46 H0" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/></svg></div>
+<button class="sec" id="back" hidden></button>
+<div class="meta" id="meta"></div>
+<h2 class="q" id="q" aria-live="polite"></h2>
+<div id="opts"></div>
+<div id="fact" hidden></div>
+</section>
+<section id="out" hidden>
+<div class="res" id="card"></div>
+<div class="stats" id="stats"></div>
+<div class="row"><button class="go" id="share"></button><button class="sec" id="again"></button></div>
+<p class="foot" id="note"></p>
+</section>
+</main>
+<script>
+// F: dört seçenek (K koşullar, E etkinlik, B bilgi ve tutum, Y kurum ve yönetişim). W: yabanıl(+1) / ara(0) / tasarlanmış(-1)
+var Q=[
+["F","Yeşil bir mahalle için ilk neye bakarsın?","Beatley, herkesin 100 metre içinde bir park ya da yeşil alanı olmasını makul bir hedef sayar; yakındaki alanlar daha çok kullanılıyor.","Kutu 3.1, s. 47–49","Evime 100 metre içinde bir yeşil alan var mı","Komşularla ortak doğa etkinlikleri var mı","Çocuklar çevresindeki türleri tanıyor mu","Belediye bütçesinden doğaya ne ayrılıyor"],
+["F","Hafta sonu için en iyi doğa planı hangisi?","Kuş gözlemi ve bahçecilik, bir nüfusun ne kadar biyofilik olduğunu ölçmenin iki hızlı yolu olarak öneriliyor.","s. 64","Mahallemin ucundaki ormana yürümek","Kuş gözlemi ya da bahçe işi","Gördüğüm bitkinin adını öğrenmek","Doğa yürüyüşleri düzenleyen bir derneğe katılmak"],
+["F","Bir ağaç görüyorsun ama adını bilmiyorsun. Ne yaparsın?","Yazar Gruchow’a göre adını bilmediğimiz bir şeyle tam bir sevgi ilişkisi kuramayız. Beatley’nin öğrencilerinin çoğu yaygın bir kelebeği bile tanıyamadı.","s. 1–2","Önemli değil, orada olması yeter","Birine sorarım, birlikte bakarız","Hemen öğrenmeye çalışırım","Okullarda doğa bilgisi dersi olmalı"],
+["F","Mahallede boş bir arsa var. Ne olsun?","Cleveland’da yaklaşık 15.000 boş parsel var. Planlama komisyonu bunları ekolojik alan ve kent tarımı için kullanmayı hedefleyen bir raporu 2008’de benimsedi.","s. 110–111","Ağaçlandırılıp doğal bir alan olsun","Mahalle bostanı olsun, birlikte ekelim","Önce orada ne yaşıyor, bakalım","Planla yeşil kullanım garanti edilsin"],
+["F","Sokağında neyi değiştirirdin?","San Francisco’da Jane Martin, kaldırım ve yol yüzeylerini söküp geçirgen bahçelere çevirdi.","s. 92–93","Asfaltın bir kısmını söküp bahçe yapardım","Sokakta ortak bir etkinlik düzenlerdim","Sokaktaki canlıları tanıtan levhalar koyardım","Park yerlerini yeşile çeviren bir kural isterdim"],
+["F","Çocuklar için doğa deyince aklına ne gelir?","Doğaya sevgi, özellikle ailecek geçirilen zamanla artıyor. Louv buna çocuklarda “doğa eksikliği bozukluğu” diyor.","s. 2, 13–14","Okul bahçesinde gerçek bir doğa parçası","Ailece doğa gezileri","Tür tanıma ve doğa eğitimi","Her okulda belediye destekli doğa programı"],
+["F","Şehir bir kuş göç yolunun üzerinde. Ne yapardın?","Chicago’dan her yıl 5–7 milyon kuş geçiyor. Gönüllü “ışıkları söndür” kampanyası kuş ölümlerini azaltıyor.","s. 18","Kuşlara yeşil durak alanları ayırırdım","Göç mevsiminde gözlem yapıp kayıt tutardım","Hangi türlerin geçtiğini öğrenirdim","Gece ışıklarını kısan bir kampanya başlatırdım"],
+["F","Betonlaşmış bir derenin betonu söküldü. En çok neyi önemsersin?","Seul’de yükseltilmiş otoyol sökülüp yaklaşık dört millik Cheonggyecheon deresi gün yüzüne çıkarıldı. Çevresindeki konutların değeri de arttı.","s. 7","Su kenarında yürünebilen ekolojik koridor","Dere kenarında gönüllü temizlik","Dere canlılarını izlemek","Dere koruma kararı ve bütçesi"],
+["F","Şehirde doğa için gönüllü olsan ne yapardın?","San Diego’da yaklaşık 200 “parabotanist” vatandaş, bölgenin bitki atlası için örnek topluyor. Brisbane’de 2.500 gönüllü var.","s. 48, 65","Fidan dikip yeni bir alan yaratırdım","Doğa gönüllüsü bir gruba katılırdım","Vatandaş bilimci olarak veri toplardım","Yeşil için bütçe talep ederdim"],
+["F","Evinde ya da işyerinde doğa nasıl olsun?","Ulrich’in çalışmasında ağaç manzaralı odadaki hastalar daha kısa sürede taburcu oldu. Toronto yeni büyük binalarda çatının %20–60’ını yeşillendirmeyi zorunlu kıldı.","s. 4, 8","Pencereden ağaç görünsün","Balkonda bahçe işi yapayım","Pencereden kuşları tanıyayım","Yeşil çatı ya da cephe zorunlu olsun"],
+["F","Bir şehrin ne kadar biyofilik olduğu nasıl ölçülmeli?","Beatley bütçenin en az %5’inin doğa koruma, eğitim ve restorasyona ayrılmasını, sakinlerin en az üçte birinin yerel bir kuşu tanımasını makul hedef sayar.","Kutu 3.1, s. 48–49","Yeşil alana uzaklık ve ağaç örtüsüyle","Kaç kişi bahçecilik ya da kuş gözlemi yapıyor","Kaç kişi yerel bir kuşu tanıyor","Bütçenin doğaya ayrılan payıyla"],
+["F","Gece parkta yürümek herkes için güvenli değil. Ne yapılmalı?","Beatley, kadınlara yönelik şiddet çözülmeden biyofilik kentin “ciddi biçimde eşitsiz” olacağını yazar. Önerileri arasında daha çok insan, topluluk polisliği ve grup yürüyüşleri var.","s. 142–143","Aydınlatma ve canlı, görünür sokaklar","Grup halinde yürüyüş etkinlikleri","Kimlerin neden gelmediğini araştırmak","Park görevlileri ve güvenlik politikası"],
+["F","Yeni bir mahalle tasarlanıyor. Neyi savunursun?","Freiburg’daki Vauban’da arabalar çevre otoparklarında; çocuklar araçsız yeşil avlularda oynuyor.","s. 107–108","Araçsız avlular ve doğaya bağlanan yollar","Ortak bahçe ve doğa etkinlikleri için alan","Mahalle doğa merkezi ve doğa rehberleri","Planda zorunlu yeşil alan standardı"],
+["F","Günde ne kadar doğa yeterli?","Cobb’un “doğa piramidi” fikrinde alt katlar sebze-meyve gibi günlük doğadır; milli parklar tepede, seyrek bir kattır. Amerikalılar günün yaklaşık %5’ini dışarıda geçiriyor.","s. 48, 153–154","Kapımda her zaman yeşil olsun","Günde en az bir saat dışarıda","Günde 30 dakika gözlemlemek","Kent asgari günlük doğa standardı koysun"],
+["W","Kaldırımın çatlağından ot çıkmış.","Beatley için kentsel yabanıllık, bozulmuş alanlarda kendiliğinden biten bitkiler, cephelerdeki likenler ve gökyüzündeki şahinlerdir.","s. 3–4","Dokunma, kendi yolunu bulsun","Güzel ama kontrol edilmeli","Temizlenip yerine çiçek dikilmeli"],
+["W","Bir binanın cephesinde yosun ve liken var.","Likenler kentin en yabanıl ve en az anlaşılmış sakinleri arasında. Hava kalitesi düzeldikçe kentlerde geri dönüyorlar.","s. 22–23","Kentin canlı olduğunun işareti","Merak ederim ama temizlenir","Bakımsızlık, temizlenmeli"],
+["W","Kentte bir çakal ya da yırtıcı kuş görüldü.","Los Angeles’ta bir çakal bir ziyaretçinin ayağını ısırınca yedi çakal öldürüldü. Beatley bunu aşırı tepki sayıyor.","s. 142","Birlikte yaşamayı öğrenmeliyiz","Uzaklaştırılmalı ama zarar verilmemeli","Güvenlik için engellenmeli"],
+["W","Mahalle parkı nasıl olsun?","Beatley, kentin yalnızca resmî park, çim ve egzotik bitkilerden ibaret olmaması gerektiğini; yerel yabani alanlara da yer ayrılmasını savunur (örnek: Perth). Alt hedef olarak kent arazisinin %10’unu öneriyor.","Kutu 3.1, s. 47","Yerel bitkiler, yarı doğal bırakılmış","Karışık","Düzenli çimler ve çiçek tarhları"],
+["W","Bir büyük yeşil alan inşaata kurban gidiyor, karşılığında yeşil duvar vaat ediliyor.","Beatley, bunun ne zaman bir “yeşil badana”ya dönüştüğünü sorar.","s. 156","Gerçek habitatın yerini tutmaz","Yeni inşaatta iyi ama yetmez","Her yeşil yüzey iyi"],
+["W","Gece karanlık ve sesli olsun mu?","Beatley, kentte doğa seslerini, yani cırcır böceklerini, kurbağaları, baykuşları değerli bir yaşam boyutu sayar. Işık kuşlar için de risk.","s. 18, 52","Evet, gecenin sesleri de doğadır","Bazı bölgelerde","Güvenlik için sokaklar aydınlık kalsın"]
+];
+Q.push(
+["D","Evinden doğaya nasıl ulaşırsın?","Helsinki’de bir orman, yeşil bir kama olarak kent merkezine kadar uzanır.","s. 51","Kapıdan çıkınca yürüyerek","Kısa bir toplu taşıma yolculuğuyla","Arabayla ya da uzun bir yolculukla"],
+["D","Doğa molaların nasıl?","Finlandiya okullarında her 45 dakikada bir dışarıda oyun molası veriliyor.","Kutu 3.1","Gün içinde kısa kısa molalar","Günde bir uzun yürüyüş","Haftada bir uzun gezi"],
+["D","Bir çocuğa doğayı nasıl tanıtırsın?","Carson, çocukta doğaya merak ve hayranlık uyandırmayı, hayat boyu sürecek bir güç kaynağı olarak görür.","s. 13","Her gün sokakta, bahçede küçük keşiflerle","Ara sıra bir parka götürerek","Büyük bir doğa gezisiyle"]);
+var API=window.BIYOFILI_API||""; // README: Cloudflare Worker adresini buraya yaz, örn. "https://biyofilik.KULLANICI.workers.dev"
+var QE=[
+["F","What do you look at first in a green neighborhood?","Beatley treats a park or green space within 100 meters of everyone as a sensible target; nearby spaces get used more.","Box 3.1, p. 47–49","A green space within 100 meters of my home","Whether neighbors share nature activities","Whether kids know the species around them","How much of the municipal budget goes to nature"],
+["F","What is the best weekend nature plan?","Birdwatching and gardening are suggested as two quick gauges of how biophilic a population is.","p. 64","Walking to the forest at the edge of my neighborhood","Birdwatching or garden work","Learning the name of a plant I see","Joining an association that organizes nature walks"],
+["F","You see a tree but don’t know its name. What do you do?","The writer Gruchow argues we cannot fully love what we cannot name. Most of Beatley’s students could not even identify a common butterfly.","p. 1–2","Doesn’t matter, it’s enough that it’s there","I ask someone and we look together","I look it up right away and learn","Schools should teach nature knowledge"],
+["F","There is a vacant lot in the neighborhood. What should it become?","Cleveland has about 15,000 vacant lots. Its planning commission adopted a report in 2008 aiming to use some of them for ecological space and urban agriculture.","p. 110–111","Plant trees and make it a natural area","A neighborhood garden we grow together","First see what already lives there","Guarantee green use through zoning"],
+["F","What would you change on your street?","In San Francisco, Jane Martin broke up sidewalk and street surfaces and turned them into permeable gardens.","p. 92–93","Remove some asphalt and make a garden","Organize a shared event on the street","Put up signs introducing the street’s creatures","Ask for a rule turning parking spaces into green"],
+["F","What comes to mind when you think of nature for children?","Love of nature grows especially through time spent with family. Louv calls its absence “nature-deficit disorder.”","p. 2, 13–14","A real piece of nature in the school yard","Family nature trips at weekends","Species identification and nature education","A municipality-backed nature program in every school"],
+["F","The city lies on a bird migration route. What would you do?","Between five and seven million birds pass through Chicago each year. A voluntary “lights out” campaign reduces bird deaths.","p. 18","Set aside green stopover areas for birds","Observe and keep records in migration season","Learn which species pass through","Start a campaign to dim lights at night"],
+["F","A concrete-lined stream has been uncovered. What matters most to you?","In Seoul an elevated highway was removed and about four miles of the Cheonggyecheon stream brought back to daylight. Nearby property values rose too.","p. 7","A walkable ecological corridor along the water","Volunteer cleanups along the stream","Watching and learning about stream life","A stream protection decision and budget"],
+["F","If you volunteered for nature in the city, what would you do?","In San Diego about 200 “parabotanists,” ordinary citizens, collect samples for a regional plant atlas. Brisbane has 2,500 volunteers.","p. 48, 65","Plant trees and create a new area","Join a nature volunteer group","Collect data as a citizen scientist","Demand a green budget"],
+["F","How should nature be at home or at work?","In Ulrich’s study, patients in rooms with a tree view were discharged sooner. Toronto requires 20–60% of the roof of new large buildings to be green.","p. 4, 8","A tree visible from the window","Gardening on the balcony","Learning the birds outside my window","Green roofs or facades should be mandatory"],
+["F","How should a city’s biophilic character be measured?","Beatley suggests at least 5% of the budget for nature protection, education and restoration, and at least a third of residents able to name a native bird.","Box 3.1, p. 48–49","By distance to green space and tree cover","By how many people garden or birdwatch","By how many can name a local bird","By the share of the budget given to nature"],
+["F","Walking in a park at night isn’t safe for everyone. What should be done?","Beatley writes that unless violence against women is addressed, a biophilic city will be “profoundly inequitable.” His suggestions include more people, community policing and group walks.","p. 142–143","Lighting and lively, visible streets","Group walking events","Researching who doesn’t come and why","Park staff and a security policy"],
+["F","A new neighborhood is being designed. What do you fight for?","In Vauban, Freiburg, cars sit in edge parking lots while children play in car-free green courtyards.","p. 107–108","Car-free courtyards and paths connected to nature","Space for shared gardens and nature activities","A neighborhood nature center and nature guides","A mandatory green space standard in the plan"],
+["F","How much nature a day is enough?","In Cobb’s “nature pyramid,” the lower levels are daily nature, like fruit and vegetables; national parks are a rare top level. Americans spend about 5% of the day outdoors.","p. 48, 153–154","Green at my door at all times","At least an hour outside every day","Thirty minutes a day observing","The city should set a minimum daily nature standard"],
+["W","A weed has sprouted from a crack in the sidewalk.","For Beatley, urban wildness is plants sprouting on their own on degraded sites, lichens on façades and hawks in the sky.","p. 3–4","Leave it, it will find its own way","Nice, but it should be kept in check","Clear it and plant flowers instead"],
+["W","There is moss and lichen on a building’s façade.","Lichens are among the wildest and least understood city residents. They are returning to cities as air quality improves.","p. 22–23","A sign the city is alive","I’m curious, but it would be cleaned","Neglect, it should be cleaned"],
+["W","A coyote or a bird of prey is spotted in the city.","In Los Angeles, seven coyotes were killed after one bit a visitor’s foot. Beatley calls this an overreaction.","p. 142","We should learn to live together","Move it away but don’t harm it","Keep it out for safety"],
+["W","What should the neighborhood park be like?","Beatley argues a city should offer more than official parks, lawn and exotic plants, and make room for native wild areas (for example Perth). He suggests 10% of city land as a target.","Box 3.1, p. 47","Native plants, left semi-natural","A mix","Neat lawns and flower beds"],
+["W","A large green area is sacrificed to construction, and a green wall is promised in return.","Beatley asks when this turns into “greenwashing.”","p. 156","It can’t replace real habitat","Good in new buildings but not enough","Any green surface is good"],
+["W","Should the night be dark and noisy?","Beatley counts nature sounds in the city, such as crickets, frogs and owls, as a valuable dimension of life. Light is also a risk for birds.","p. 18, 52","Yes, the sounds of night are nature too","In some areas","Streets should stay lit for safety"],
+["D","How do you reach nature from home?","In Helsinki a forest extends as a green wedge all the way to the city center.","p. 51","On foot, as soon as I step out","A short public transport ride","By car or a long journey"],
+["D","What are your nature breaks like?","In Finnish schools there is an outdoor recess every 45 minutes.","Box 3.1","Short breaks throughout the day","One long walk a day","One long trip a week"],
+["D","How do you introduce nature to a child?","Carson sees awakening curiosity and wonder in children as a lifelong source of strength.","p. 13","Small daily discoveries on the street or in the garden","An occasional trip to a park","A big nature trip"]
+];
+var RE={
+K11a:["Karacaahmet Cemetery","A quiet forest in the middle of the city.","You love nature first as an accessible, large and wild piece of green. Having it close to home matters a lot to you.","Beatley treats green space within 100 meters of everyone as a sensible target (Box 3.1).","Üsküdar’s Karacaahmet Cemetery is considered one of the largest green areas in central Anatolian-side Istanbul, a walking ground with hundreds of cypresses and many birds.","Green walking routes inside neighborhoods that link cemeteries, groves and street trees."],
+K10a:["Belgrad Forest","The weekend forest.","You like nature large, wild and far from the city. The forest is a breath of air for you.","Beatley values green belts that reach from forest to city center (p. 51). But if nature is only a weekend destination, the daily bond can weaken.","Belgrad Forest in northern Istanbul is one of the city’s best-known weekend forests.","Continuous walking and public-transport corridors linking neighborhoods to the forest."],
+K01a:["Maçka Park","A breath in the heart of the city.","You love nature as an easily reached, orderly park in the dense city. You want a natural pause in your daily life.","For Beatley a biophilic city is not just a few parks; nature must sit at the center of planning and governance (p. 45).","Maçka Park in the Kadırgalar Valley has been the green lung of the city center since the 1940s and is designated a disaster assembly area for earthquakes. Tree removal for a tunnel project showed how strongly the city claims the park.","Connect the surrounding streets and neighborhoods to green too; a park alone isn’t enough."],
+K00a:["Yıldız Park","From palace garden to city.","You love nature as a designed, historic and peaceful garden. Getting away matters to you.","In Cobb’s nature pyramid, rare places like national parks sit at the top and daily nature at the base (p. 153–154). A park like Yıldız sits between the two.","Yıldız Park in Beşiktaş was part of the Yıldız Palace gardens, with century-old trees, pavilions and a pond.","Extend the park’s calm into the surrounding streets and Beşiktaş neighborhoods."],
+E11a:["Moda Community Garden","A city planted together.","You live nature by doing it with your neighbors: gardens, shared kitchens. Informal, untidy edges don’t bother you.","Beatley counts gardening among the quick gauges of a biophilic society (p. 64). Shared gardens also produce neighborliness.","In Moda, neighbors who defended the green space of the old weekly market site against a parking lot built a community garden together; tomatoes, eggplants and squash grow there and are used in a shared kitchen.","Turn vacant lots and roofs into neighborhood gardens and give their care to neighbors."],
+E10a:["A Migration-Route Observation Point","The city dweller who watches the sky.","You live nature by observing, keeping records and following wild creatures.","Beatley sees birdwatching and citizen science as strong ways to bond with nature (p. 64–65).","Istanbul lies on a bird migration route. Ornithologists say at least 200 species have been observed in the Northern Forests alone.","Observation points on the Bosphorus and northern hills, and a campaign to dim lights during migration."],
+E01a:["Kuzguncuk Bostan","The neighborhood’s market garden.","You live nature in an orderly garden with your neighbors, touching the soil in everyday life.","Beatley counts urban agriculture and community gardens as building blocks of a biophilic city (Box 3.1). Nature is both food and neighborliness.","Üsküdar’s Kuzguncuk Bostan is considered a market garden about 500 years old. Neighbors gather there for Hıdırellez and to cook aşure, and in 2014 they defended it with a vigil against concreting.","A bostan for every neighborhood: seed swaps and planting days with children."],
+E00a:["Yedikule Market Gardens","Fifteen hundred years beneath the walls.","You live nature through labor and tradition. Conscious care matters more to you than wildness.","Beatley counts urban agriculture as part of the biophilic city (Box 3.1). That means not only watching nature but producing with it.","The Yedikule bostans are an urban farming area where vegetables have been grown at the foot of the land walls for over 1,500 years. The Historic Yedikule Bostans Protection Initiative worked with gardeners and academics to protect them.","Protect the bostan by keeping its production going, not by turning it into a park or hobby garden."],
+B11a:["The Fig in the Wall","The one who notices, looks and asks.","Your biophilia begins with curiosity. You are the first to see life appearing in a crack in the concrete.","Beatley reads urban wildness as plants sprouting on their own on degraded sites and lichens on façades (p. 3–4, 22–23). Knowing a name starts love (p. 2).","Istanbul’s Theodosian Walls are on the UNESCO list; in the cracks of their stones, figs and capers often sprout on their own.","“What plant is this?” signs and nature guides in every neighborhood."],
+B10a:["The Northern Forests","The city’s unknown life.","You like to learn about and recognize wild nature, and you don’t mind going far.","For Beatley, knowledge of nature is the basis of protective behavior (p. 9). It is hard to protect what we don’t know.","According to groups like the Northern Forests Defense, the area holds roughly 250 million trees, the city’s watersheds and a migration route; it is debated whether bridge, airport and highway projects are fragmenting it.","Nature schools and volunteer monitoring programs that introduce the Northern Forests."],
+B01a:["Campus Garden","The soil of learning.","You live nature through learning and community, inside institutions. Schools and campuses are nature’s classroom for you.","Beatley values schools as places to learn nature. At a Perth school, a bushland patch became part of the curriculum (p. 125–126).","Students of Istanbul University’s Ecology Club started an “Organic Bostan” project; even campus security guards joined in hoeing it.","A garden and a nature classroom on every campus and in every school."],
+B00a:["Atatürk Arboretum","Every tree has a name.","You love nature through collections, names and stories. Orderly, instructive nature is the best nature for you.","Gruchow suggests we cannot bond with what we cannot name (p. 2). Collection gardens are the first step of that bond.","Istanbul’s arboretum, a learning place that shows a variety of trees and plants together.","Add plant-name signs to daily routes and bring the arboretum into neighborhood green."],
+Y11a:["Validebağ Grove","A twenty-five-year vigil.","You think nature’s lasting place in the city needs institutions, law and community ownership. Nature is a decision.","For Beatley, contact with nature and knowledge give rise to protective behavior (p. 9). Ownership means protection.","Validebağ Grove, 354,000 m², is among the largest green areas in central Anatolian-side Istanbul and a first-degree natural protected site. Validebağ Volunteers have defended it against construction since 2011 with vigils, petitions and lawsuits.","Volunteer monitoring, maintenance budgets and governance protocols for groves like this."],
+Y10a:["The Uncovered Stream","Nature returns by decision.","You think nature’s return to the city needs political will, budget and planning. You aim for a wild, self-renewing system.","Beatley counts re-naturalizing rivers boxed in concrete among the main tools of the biophilic city (p. 7, 9).","Many of Istanbul’s streams have become concrete channels; uncovering them again is a matter of budget and decision.","Stream protection regulation, a restoration budget and neighborhood monitoring groups."],
+Y01a:["İTÜ Resistance Garden","The garden born of the boycott.","You want to sustain nature inside institutions, through shared labor and ownership. A daily, orderly green that belongs to a community attracts you.","Beatley counts institutions and governance as the fourth dimension of the biophilic city (Box 3.1). A campus is also a small city.","The İTÜ Resistance Garden was created by students after the student boycotts that followed 19 March 2025: a period of resistance turned into a green space produced together on campus.","Green spaces on campuses run jointly by students and staff."],
+Y00a:["Tulips on the Median","Planned, bright, in everyone’s sight.","You want to make nature visible through municipal programs. It reaches daily life, but there is a risk.","Beatley asks when a green element turns into “greenwashing” (p. 156). Decoration doesn’t replace a living system.","The tulip is a symbol of Istanbul; every April it appears on medians and at intersections. In Ottoman times the tulip gardens of groves such as Yıldız and Emirgan were important.","Add native plants next to the tulips, with a maintenance budget and ownership."],
+K11b:["The Lone Flower by the Residence Tower","Nobody planted it, it bloomed.","You live nature as a small, unexpected, wild coincidence. Even one flower near home can change your day.","Beatley reads wildness as life appearing on its own where human impact is greatest (p. 3–4).","Even in Istanbul’s densest business and residential districts, you can find a flower sprouting by itself in a curb corner or between paving stones.","“Leave it on purpose”: mow less often and share its photo."],
+K10b:["Polonezköy Nature Park","The city’s green edge.","You like nature as a large, wild escape close to the city.","Beatley thinks of cities as parts of their surrounding natural region, not cut off from it.","Polonezköy Nature Park in Beykoz offers forest and walking trails on Istanbul’s edge.","Public transport from the city center to natural areas, and limits on night lighting."],
+K01b:["Fenerbahçe Park","A daily breath reaching the sea.","You like nature easy to reach, orderly, and part of an outdoor habit.","In Cobb’s nature pyramid, the lower levels are daily nature (p. 153–154). Neighborhood-scale parks are part of that level.","Fenerbahçe Park in Kadıköy, reaching out to the sea, offers a daily pause with its shore, trees and walking path.","Pedestrian routes linking the park to nearby streets and the shore."],
+K00b:["Emirgan Grove","The garden of tulip season.","You like nature as a designed, seasonal grove you go out to visit.","The upper levels of the pyramid are rare, special-occasion nature (p. 153–154). Making visited groves part of daily life is the real goal.","Emirgan Grove extends from the garden Murad IV gave in 1635 and is known each April for tulip season.","Make the grove a neighborhood green used in every season; plant native species instead of seasonal decoration."],
+E11b:["Neighborhood Cats","The city’s other residents.","You live nature with non-human creatures: feeding them, setting out water, living alongside them.","Wolch’s “zoöpolis” idea sees the city as a place where people and animals live together (p. 15).","Istanbul’s street cats are the city’s most visible non-human residents; neighbors feed them and set out water bowls and small shelters.","Public spaces friendly to animals, and neighborhood care volunteers."],
+E10b:["Dolphins in the Bosphorus","A chance encounter on the water.","You live nature in unexpected moments, by watching and being patient.","Beatley sees birdwatching and citizen science as strong ways to bond with nature (p. 64–65).","Seeing dolphins swim in the Bosphorus is a surprise nature moment for Istanbulites.","Observation points on the shore and volunteers who keep records."],
+E01b:["Basil on the Balcony","Small but every day.","You live nature small, personal and daily, in a pot.","Beatley counts gardening among the quick gauges of a biophilic society (p. 64). A pot is also a garden.","On Istanbul’s apartment balconies, pots, tomatoes and basil form a small urban garden.","Link balconies into a shared green network: seed and seedling swaps."],
+E00b:["The Car-Free Garden Streets of the Princes’ Islands","Motor-free, green, slow.","You like nature calm, orderly and as an escape.","In Vauban, Freiburg, cars are moved to edge parking and green courtyards are left to children (p. 107–108).","There are no motor vehicles on the Princes’ Islands; on streets with gardens, trees, walking and cycling come first.","Spread this calm into the city: car-free streets and courtyards."],
+B11b:["The Weed in the Sidewalk Crack","Concrete gave way.","You notice nature at its smallest and most unexpected.","Beatley reads urban wildness as plants sprouting on their own on degraded sites (p. 3–4).","Weeds growing in Istanbul’s asphalt, at the bases of walls and on stair steps are the city’s own wildness.","Pick a crack on every street, learn its name, don’t mow it."],
+B10b:["Judas Tree Season","Istanbul’s spring.","You live nature by following the seasons and knowing names.","Beatley counts knowledge of nature (seasons, species, names) as a core part of the biophilic city (Box 3.1).","The Judas tree (erguvan) is known as the tree that paints the Bosphorus slopes purple in Istanbul’s spring.","Seasonal calendars, tree guides and nature journals kept every year."],
+B01b:["The Century-Old Plane Tree","The city’s memory.","You love nature as an old, familiar tree whose name you know.","Gruchow suggests we cannot bond with what we cannot name (p. 2). Knowing a tree by name starts that bond.","In Istanbul’s mosque courtyards and squares, century-old plane trees are part of the city’s memory.","A label and a story for every neighborhood’s trees."],
+B00b:["Gülhane Park","From palace garden to everyone’s park.","You like nature as a historic, orderly and instructive garden.","For Beatley, knowledge of nature is the basis of bonding with it (Box 3.1).","Gülhane Park is a historic park that was part of the old Ottoman palace gardens.","Plant-name signs and guided nature walks in the park."],
+Y11b:["The Golden Horn","Breath returning to polluted water.","You think nature’s return to the city is possible through institutional decisions.","Beatley counts repairing degraded waterfronts among the main tools of the biophilic city (p. 7, 9).","The Golden Horn was long known for pollution; cleanup and shoreline works carried out since the 1990s have made the shore usable again.","A shore and water-quality monitoring system, and a budget for shoreline nature."],
+Y10b:["Ömerli Watershed","The forest of water.","You see nature as the city’s life support, a system to protect through rules and planning.","Beatley treats water and watersheds as part of a city’s natural infrastructure.","Watersheds like Ömerli supply Istanbul’s drinking water; construction on watershed protection belts is a matter of debate.","Watershed protection regulation and regular monitoring."],
+Y01b:["Piyalepaşa Market Garden","A garden against a parking lot.","You live nature as ownership between institutions and neighbors.","Beatley counts urban agriculture and community ownership of nature as parts of the biophilic city (Box 3.1).","Piyalepaşa Mosque Bostan was to be turned into a parking lot in 2013; it is one example of organizing to protect green space in Istanbul.","Local decisions and care partnerships that protect bostans and their surroundings."],
+Y00b:["Rooftop Farm","A garden reaching to the sky.","You place nature inside dense building through policy, incentive and design.","Toronto required 20–60% of the roof of new large buildings to be green (p. 8).","Istanbul’s Rooftop Farm (Çatı Çiftliği) is an urban agriculture example that turns roofs into production space as an alternative to building density.","Green-roof incentives and shared rooftop gardens."]
+};
+var DIM={K:"Koşullar ve altyapı",E:"Etkinlik",B:"Bilgi ve merak",Y:"Kurum ve yönetişim"};
+var R={
+K11a:["Karacaahmet Mezarlığı","Kentin ortasında sessiz bir orman.","Doğayı önce erişilebilir, büyük ve yabanıl bir yeşil parça olarak seviyorsun. Evinin yakınında olması senin için çok önemli.","Beatley, herkesin evine 100 metre içinde bir yeşil alan olmasını makul hedef sayar (Kutu 3.1).","Üsküdar’daki Karacaahmet Mezarlığı, Anadolu Yakası’nda kent merkezinin en büyük yeşil alanlarından biri sayılıyor; yüzlerce servi ve kuş barındıran bir yürüyüş alanı.","Mezarlık, koru ve sokak ağaçlarını birbirine bağlayan mahalle içi yeşil yürüyüş rotaları."],
+K10a:["Belgrad Ormanı","Hafta sonu ormanı.","Doğayı büyük, yabanıl ve kentten uzakta aramayı seviyorsun. Orman senin için bir nefes.","Beatley, ormandan kent merkezine uzanan yeşil kuşakları önemser (s. 51). Ama doğa yalnızca hafta sonu gidilen bir yer olursa gündelik bağ zayıflayabilir.","İstanbul’un kuzeyindeki Belgrad Ormanı, kentlinin en bilinen hafta sonu ormanlarından.","Ormanı mahalle yeşillerine bağlayan kesintisiz yaya ve toplu taşıma koridorları."],
+K01a:["Maçka Parkı","Kentin kalbinde bir nefes.","Doğayı yoğun kentin içinde, kolay ulaşılır ve düzenli bir park olarak seviyorsun. Gündelik hayatına doğal bir mola eklemek istiyorsun.","Beatley’ye göre biyofilik kent birkaç parktan ibaret değildir; doğa planlamanın ve yönetimin merkezine yerleşmelidir (s. 45).","Kadırgalar Vadisi’ndeki Maçka Parkı 1940’lardan beri kent merkezinin yeşil nefesi ve deprem için afet toplanma alanı olarak belirlenmiş. Bir tünel projesi için ağaç sökümü, parkın kentte ne kadar sahiplenildiğini gösterdi.","Parkın yanı sıra çevre sokakları ve mahalleleri de yeşile bağla; park tek başına yetmez."],
+K00a:["Yıldız Parkı","Saray bahçesinden kente.","Doğayı tasarlanmış, tarihî ve huzurlu bir bahçe olarak seviyorsun. Kaçış senin için değerli.","Cobb’un doğa piramidine göre milli park gibi seyrek yerler tepede, günlük doğa tabanda yer alır (s. 153–154). Yıldız gibi bir park ikisinin arasında.","Beşiktaş’taki Yıldız Parkı, eski Yıldız Sarayı bahçesinin bir parçası; asırlık ağaçları, köşkleri ve göleti var.","Parkın huzurunu çevresindeki sokaklara ve Beşiktaş mahallelerine yay."],
+E11a:["Moda Halk Bostanı","Birlikte ekilen şehir.","Doğayı komşularınla yaparak yaşıyorsun: bahçe, bostan, ortak mutfak. Yabanıl ve düzensiz olması seni rahatsız etmiyor.","Beatley bahçeciliği biyofilik toplumun hızlı göstergelerinden sayar (s. 64). Ortak bahçeler komşuluk da üretir.","Moda’da mahalleliler, otopark yapımına karşı korudukları eski sabit pazar alanında el birliğiyle bir halk bostanı kurdu; domates, patlıcan, kabak yetişiyor ve ortak mutfakta kullanılıyor.","Boş parselleri ve çatıları mahalle bostanlarına çevir, bakımı komşulara ver."],
+E10a:["Göç Yolundaki Gözlem Noktası","Gökyüzünü izleyen kentli.","Doğayı gözlemleyerek, kayıt tutarak ve yabanıl canlıların peşinden giderek yaşıyorsun.","Beatley, kuş gözlemini ve vatandaş bilimciliğini doğayla bağın güçlü yolları sayar (s. 64–65).","İstanbul bir kuş göç yolunun üzerinde. Ornitologlar yalnızca Kuzey Ormanları’nda en az 200 tür gözlendiğini söylüyor.","Boğaz ve kuzey tepelerinde gözlem noktaları, göç mevsiminde gece ışıklarını azaltan bir kampanya."],
+E01a:["Kuzguncuk Bostanı","Mahallenin bostanı.","Doğayı düzenli bir bostanda, mahallelinle birlikte yaşıyorsun. Gündelik hayatın içinde toprağa dokunmayı seviyorsun.","Beatley kent tarımını ve topluluk bahçelerini biyofilik kentin yapı taşı sayar (Kutu 3.1). Doğa hem gıda hem komşuluktur.","Üsküdar’daki Kuzguncuk Bostanı yaklaşık 500 yıllık bir mahalle bostanı sayılıyor. Mahalleli burada hıdırellez ve aşure için toplanıyor ve 2014’te bostanı betonlaşmaya karşı nöbetle savundu.","Her mahallenin kendi bostanı: tohum takası, çocuklarla ekim günleri."],
+E00a:["Yedikule Bostanları","Surların dibinde bin beş yüz yıl.","Doğayı emekle ve gelenekle yaşıyorsun. Yabanıldan çok bilinçli bir bakım senin için önemli.","Beatley kent tarımını biyofilik kentin parçası sayar (Kutu 3.1). Bu, doğayı yalnızca izlemek değil, onunla üretmek demektir.","Yedikule Bostanları, kara surların dibinde 1500 yılı aşkın süredir sebze yetiştirilen bir kentsel tarım alanı. Tarihi Yedikule Bostanları Koruma Girişimi, bostancılar ve akademisyenlerle korunması için çalıştı.","Bostanı park ya da hobi bahçesine çevirmeden, üretimini sürdürerek koru."],
+B11a:["Surdaki İncir","Fark eden, bakan, soran.","Senin biyofilin merakla başlıyor. Betonun çatlağında beliren yaşamı ilk sen görüyorsun.","Beatley kentsel yabanıllığı, bozulmuş alanlarda kendiliğinden biten bitkiler ve cephelerdeki likenler olarak okur (s. 3–4, 22–23). Adını bilmek sevgiyi başlatır (s. 2).","İstanbul’un Theodosius Surları UNESCO listesinde; taşların çatlaklarında çoğu zaman incir ve kapari gibi bitkiler kendiliğinden yeşerir.","Her mahallede “bu bitki ne?” levhaları ve doğa rehberleri."],
+B10a:["Kuzey Ormanları","Kentin bilinmeyen yaşamı.","Yabanıl doğayı öğrenmeyi ve tanımayı seviyorsun, uzağa gitmekten çekinmiyorsun.","Beatley’ye göre doğa bilgisi, koruma davranışının temelidir (s. 9). Bilmediğimizi korumak zordur.","Kuzey Ormanları Savunması gibi gruplara göre bu alan yaklaşık 250 milyon ağaç, kentin su havzaları ve bir göç yolunu barındırıyor; köprü, havalimanı ve otoyol projelerinin bu alanı parçaladığı tartışılıyor.","Kuzey Ormanları’nı tanıtan doğa okulları ve gönüllü izleme programları."],
+B01a:["Kampüs Bostanı","Öğrenmenin toprağı.","Doğayı öğrenme ve topluluk içinde, kurumların içinde yaşıyorsun. Okul ve kampüs senin için doğanın sınıfı.","Beatley, okulların doğa öğrenme alanı olmasını önemser. Perth’teki bir okulda çalılık, müfredatın parçası oldu (s. 125–126).","İstanbul Üniversitesi Ekoloji Kulübü öğrencileri “Organik Bostan” projesini başlattı; kampüs güvenlik görevlileri bile bostanı çapalamaya katıldı.","Her kampüse ve okula bir bostan, bir doğa sınıfı."],
+B00a:["Atatürk Arboretumu","Her ağacın bir adı var.","Doğayı koleksiyonlarla, adlarla ve hikâyelerle seviyorsun. Düzenli ve öğretici bir doğa senin için en iyi doğa.","Gruchow’a göre adını bilmediğimiz bir şeyle bağ kuramayız (s. 2). Koleksiyon bahçeleri bu bağın ilk adımıdır.","İstanbul’un arboretumu, ağaç ve bitki çeşitliliğini bir arada gösteren öğrenme alanı.","Gündelik rotalara bitki adı levhaları ekle; arboretumu mahalle yeşiline taşı."],
+Y11a:["Validebağ Korusu","Yirmi beş yıllık nöbet.","Doğanın kentte kalıcı olması için kurum, hukuk ve toplumsal sahiplenme gerektiğini düşünüyorsun. Doğa bir karardır.","Beatley’ye göre doğayla temas ve bilgi, koruma davranışını doğurur (s. 9). Sahiplenme koruma demektir.","354.000 m² olan Validebağ Korusu, Anadolu Yakası’nda kent merkezinin en büyük yeşil alanlarından; 1. derece doğal sit alanı. Validebağ Gönüllüleri 2011’den beri koruyu yapılaşmaya karşı nöbet, imza ve davalarla savunuyor.","Koru gibi alanlar için gönüllü izleme, bakım bütçesi ve yönetişim protokolleri."],
+Y10a:["Betonu Sökülmüş Dere","Doğa bir kararla geri döner.","Doğanın kentte geri dönmesi için siyasi irade, bütçe ve planlama gerektiğini düşünüyorsun. Yabanıl bir sistem hedefliyorsun.","Beatley, betona alınmış nehirlerin yeniden doğallaştırılmasını biyofilik kentin ana araçlarından sayar (s. 7, 9).","İstanbul’un pek çok deresi betonlaşmış kanallara dönüştü; dereyi geri açmak bütçe ve karar işi.","Dere koruma yönetmeliği, restorasyon bütçesi ve mahalle izleme grupları."],
+Y01a:["İTÜ Direniş Bostanı","Boykottan doğan bostan.","Doğayı kurumların içinde, ortak emekle ve sahiplenmeyle yaşatmak istiyorsun. Gündelik, düzenli ve topluluğa ait bir yeşil seni çekiyor.","Beatley, kurum ve yönetişimi biyofilik kentin dördüncü boyutu sayar (Kutu 3.1). Bir kampüs de küçük bir kenttir.","İTÜ Direniş Bostanı, 19 Mart 2025 sonrasındaki öğrenci boykotlarının ardından öğrenciler tarafından hayata geçirildi: bir direniş dönemi, kampüste ortak emekle üretilen yeşil bir alana dönüştü.","Kampüslerde öğrenci ve çalışan ortaklığıyla yönetilen yeşil alanlar."],
+Y00a:["Refüjdeki Lale","Planlı, parlak, herkesin gözünün önünde.","Doğayı belediye programlarıyla görünür kılmak istiyorsun. Gündelik hayata ulaşır ama risk de var.","Beatley, bir yeşil elemanın ne zaman “yeşil badana”ya dönüştüğünü sorar (s. 156). Süs, yaşayan bir sistemin yerini tutmaz.","Lale İstanbul’un simgesi; her nisan refüjlerde ve kavşaklarda görülür. Osmanlı’da Yıldız ve Emirgan gibi koruların lale bahçeleri önemli bir yerdi.","Lalenin yanına yerel bitkiler, bakım bütçesi ve sahiplik ekle."],
+K11b:["Rezidansın Dibindeki Tek Çiçek","Kimse ekmedi, o açtı.","Doğayı küçük, beklenmedik ve yabanıl bir rastlantı olarak yaşıyorsun. Evinin yakınında bir çiçek bile gününü değiştirebilir.","Beatley yabanıllığı, insan etkisinin en yoğun olduğu yerde kendiliğinden beliren yaşam olarak okur (s. 3–4).","İstanbul’un en yoğun iş ve konut bölgelerinde bile bir bordür köşesinde ya da kaldırım taşlarının arasında kendiliğinden biten bir çiçek görebilirsin.","O köşeyi “bilerek bırak”: biçme sıklığını azalt ve fotoğrafını paylaş."],
+K10b:["Polonezköy Tabiat Parkı","Kentin yeşil sınırı.","Doğayı büyük, yabanıl ve kente yakın bir kaçış olarak seviyorsun.","Beatley, kentleri çevrelerindeki doğal bölgeden kopuk değil, onun bir parçası olarak düşünür.","Beykoz’daki Polonezköy Tabiat Parkı, ormanı ve yürüyüş yollarıyla İstanbul’un kenarında bir doğa kaçışı.","Kent merkezinden doğal alanlara toplu taşımayla ulaşım ve gece ışığını sınırlama."],
+K01b:["Fenerbahçe Parkı","Denize uzanan gündelik nefes.","Doğayı kolay ulaşılan, düzenli ve açık hava alışkanlığıyla seviyorsun.","Cobb’un doğa piramidinde alt katlar gündelik doğadır (s. 153–154). Mahalle ölçeğindeki parklar o katın parçası.","Kadıköy’de denize uzanan Fenerbahçe Parkı; sahil, ağaçlar ve yürüyüş yoluyla gündelik bir mola veriyor.","Parkı çevre sokaklara ve sahile bağlayan yaya rotaları."],
+K00b:["Emirgan Korusu","Lale mevsiminin bahçesi.","Doğayı tasarlanmış, mevsimlik ve gezmeye gidilen bir koru olarak seviyorsun.","Piramidin üst katları seyrek, özel günlerde gidilen doğadır (s. 153–154). Gezilen koruları gündelik hâle getirmek asıl hedeftir.","Emirgan Korusu, 1635’te IV. Murad’ın verdiği bahçeden bugüne uzanıyor ve her nisan lale mevsimiyle anılıyor.","Koruyu her mevsim kullanılan bir mahalle yeşiline çevir; mevsimlik süs yerine yerel bitkiler ekle."],
+E11b:["Mahalle Kedileri","Kentin başka sakinleri.","Doğayı insan dışı canlılarla birlikte yaşıyorsun: besliyor, su koyuyor, yanında yaşıyorsun.","Wolch’un “zoöpolis” fikri, şehri insanlarla hayvanların birlikte yaşadığı bir yer olarak düşünür (s. 15).","İstanbul’un sokak kedileri kentin insan olmayan en görünür sakinleri; mahalleli onları besliyor, su kapları ve küçük barınaklar koyuyor.","Hayvanlara uygun kamusal alanlar ve mahalle bakım gönüllüleri."],
+E10b:["Boğaz’daki Yunuslar","Suda bir rastlantı.","Doğayı beklenmedik anlarda, izleyerek ve sabırla yaşıyorsun.","Beatley, kuş gözlemini ve vatandaş bilimciliğini doğayla bağın güçlü yolları sayar (s. 64–65).","Boğaz’da yunusların yüzdüğünü görmek, İstanbullular için sürpriz bir doğa anıdır.","Kıyıda gözlem noktaları ve kayıt tutan gönüllüler."],
+E01b:["Balkondaki Fesleğen","Küçük ama her gün.","Doğayı küçük, kişisel ve gündelik bir şekilde, saksıda yaşıyorsun.","Beatley, bahçeciliği biyofilik toplumun hızlı göstergelerinden sayar (s. 64). Bir saksı da bir bahçedir.","İstanbul’un apartman balkonlarında saksılar, domatesler ve fesleğenler küçük bir kent bostanı oluşturuyor.","Balkonları ortak yeşil ağa bağla: tohum ve fide takası."],
+E00b:["Adalar’ın Bahçeli Sokakları","Motorsuz, yeşil, yavaş.","Doğayı sakin, düzenli ve bir kaçış olarak seviyorsun.","Freiburg’daki Vauban’da arabalar çevre otoparklarına alınıyor, yeşil avlular çocuklara kalıyor (s. 107–108).","Adalar’da motorlu araç yok; bahçeli sokaklarda ağaçlar, yürümek ve bisiklet öne çıkıyor.","Bu sakinliği kente yay: araçsız sokaklar ve avlular."],
+B11b:["Kaldırımın Çatlağındaki Ot","Beton boyun eğdi.","Doğayı en küçük, en beklenmedik hâliyle fark ediyorsun.","Beatley kentsel yabanıllığı, bozulmuş alanlarda kendiliğinden biten bitkiler olarak okur (s. 3–4).","İstanbul’un asfaltında, duvar diplerinde ve merdiven basamaklarında biten otlar, kentin kendi yabanıllığı.","Her sokakta bir çatlağı seç, adını öğren, biçme."],
+B10b:["Erguvan Mevsimi","İstanbul’un baharı.","Doğayı mevsimleri izleyerek ve adlarını bilerek yaşıyorsun.","Beatley, doğa bilgisini (mevsimler, türler, adlar) biyofilik kentin temel parçası sayar (Kutu 3.1).","Erguvan, İstanbul’un baharında Boğaz yamaçlarını mora boyayan ağaç olarak bilinir.","Mevsim takvimi, ağaç rehberleri ve her yıl tutulan doğa günlükleri."],
+B01b:["Asırlık Çınar","Kentin hafızası.","Doğayı yaşlı, tanıdık ve adı bilinen bir ağaç olarak seviyorsun.","Gruchow’a göre adını bilmediğimiz bir şeyle bağ kuramayız (s. 2). Bir ağacı adıyla tanımak bu bağı başlatır.","İstanbul’un cami avlularında ve meydanlarında asırlık çınarlar kent hafızasının bir parçası.","Her mahallenin ağaçları için etiket ve hikâye."],
+B00b:["Gülhane Parkı","Saray bahçesinden herkesin parkına.","Doğayı tarihî, düzenli ve öğretici bir bahçe olarak seviyorsun.","Beatley’ye göre doğa bilgisi, doğaya bağlılığın temelidir (Kutu 3.1).","Gülhane Parkı, eski Osmanlı saray bahçelerinin parçası olan tarihî bir park.","Parkta bitki adı levhaları ve rehberli doğa yürüyüşleri."],
+Y11b:["Haliç","Kirlenmiş sudan geri dönen nefes.","Doğanın kentte geri dönmesinin kurumların kararıyla mümkün olduğunu düşünüyorsun.","Beatley, bozulmuş su kenarlarının onarılmasını biyofilik kentin ana araçlarından sayar (s. 7, 9).","Haliç uzun yıllar kirlilikle anıldı; 1990’lardan beri yürütülen temizleme ve kıyı düzenleme çalışmaları kıyıyı yeniden kullanılır kıldı.","Kıyı ve su kalitesi izleme sistemi, kıyı doğası için bütçe."],
+Y10b:["Ömerli Su Havzası","Suyun ormanı.","Doğayı kentin yaşam desteği olarak, kurallar ve planlamayla korunması gereken bir sistem olarak görüyorsun.","Beatley, suyu ve su havzalarını kentin doğal altyapısının parçası sayar.","Ömerli gibi su havzaları İstanbul’un içme suyunu sağlıyor; havza koruma bantları üzerindeki yapılaşma tartışma konusu oluyor.","Havza koruma yönetmeliği ve düzenli izleme."],
+Y01b:["Piyalepaşa Bostanı","Otoparka karşı bostan.","Doğayı kurumlar ve komşuluk arasında bir sahiplenme olarak yaşıyorsun.","Beatley, kent tarımını ve toplulukların doğayı sahiplenmesini biyofilik kentin parçası sayar (Kutu 3.1).","Piyalepaşa Camii Bostanı 2013’te otoparka dönüştürülmek istendi; bostan, İstanbul’da yeşil alanın korunması için örgütlenmenin örneklerinden biri.","Bostanları ve çevresini koruyan yerel kararlar, bakım ortaklıkları."],
+Y00b:["Çatı Çiftliği","Gökyüzüne uzanan bostan.","Doğayı politika, teşvik ve tasarımla yoğun yapılaşmanın içine yerleştiriyorsun.","Toronto yeni büyük binalarda çatının %20–60’ının yeşillendirilmesini zorunlu kıldı (s. 8).","İstanbul’daki Çatı Çiftliği, bina yoğunluğuna alternatif olarak çatıları üretim alanına çeviren bir kent tarımı örneği.","Yeşil çatı teşviki ve ortak çatı bostanları."]
+};
+var UI={
+tr:{title:"İstanbul’da hangi doğasın?",h1:"İstanbul’da<br>hangi <em>doğasın?</em>",lead:"23 soru, her birinin ardından Timothy Beatley’nin kitabından bir not. Sonuç bir park olmayabilir.",start:"Başla",
+foot0:"Sorular, Beatley’nin <i>Biophilic Cities</i> (2011) kitabındaki biyofilik kent göstergelerine (koşullar, etkinlik, bilgi ve tutum, kurum ve yönetişim) ve yabanıllık fikrine dayanır. Sayfa numaraları kitabın basılı sayfalarıdır.",
+q:"Soru ",of:" / ",book:"Kitapta",next:"Devam",see:"Sonucu gör",chg:"← Cevabı değiştir",prev:"← Önceki soru",
+fromBook:"Kitaptan",inIst:"İstanbul’da",advice:"Kentin sana önerisi",
+last:"Beatley’ye göre doğaya erişim herkesin hakkı olmalı (s. 50). Senin sevdiğin yeşile herkes ulaşabiliyor mu?",
+share:"Sonucu paylaş",copied:"Kopyalandı",nocopy:"Kopyalanamadı",again:"Testi yeniden çöz",
+note:"Kaynak: Beatley, T. (2011). Biophilic Cities: Integrating Nature into Urban Design and Planning. Island Press. İstanbul örnekleri kitaptan değil, basın ve akademik kaynaklardan derlenmiştir; kuruluşların kendi iddiaları o şekilde belirtilmiştir. Kitap konut değeri artışını yeşilin bir faydası olarak anlatır (s. 7–8); bu artışın kimi dışarı ittiği sorusu sunumun kendi eklememizdir.",
+among:"Testi çözenler arasında",noapi:"Canlı istatistik henüz bağlı değil. README’de veri tabanı kurulumu anlatılıyor.",loading:"Yükleniyor…",fail:"İstatistik şu an alınamadı.",
+s1:"{tot} kişi testi çözdü. Senin gibi “{name}” çıkan: {same} kişi (%{p}, sen dahil).",s2:"Yabanıllık eksenine göre katılımcıların %{p}’i senden daha az yabanıl.",s3:"Gündelik doğa eksenine göre %{p}’i senden daha az gündelik.",s4:"{dim}: %{p} yüzdelik dilim.",s5:"En çok çıkanlar: {list}.",
+shareT:"İstanbul’da ben “{name}” çıktım. {tag} Sen hangisisin?",axW:["Tasarlanmış","Yabanıl"],axD:["Kaçış","Gündelik"],
+dim:{K:"Koşullar ve altyapı",E:"Etkinlik",B:"Bilgi ve merak",Y:"Kurum ve yönetişim"}},
+en:{title:"Which Istanbul nature are you?",h1:"Which Istanbul<br><em>nature</em> are you?",lead:"23 questions, each followed by a note from Timothy Beatley’s book. Your result may not be a park.",start:"Start",
+foot0:"The questions draw on the biophilic city indicators (conditions, activities, knowledge and attitudes, institutions and governance) and the idea of wildness in Beatley’s <i>Biophilic Cities</i> (2011). Page numbers refer to the printed book.",
+q:"Question ",of:" of ",book:"In the book",next:"Next",see:"See result",chg:"← Change answer",prev:"← Previous question",
+fromBook:"From the book",inIst:"In Istanbul",advice:"The city’s advice for you",
+last:"For Beatley, access to nature should be everyone’s right (p. 50). Can everyone reach the green you love?",
+share:"Share result",copied:"Copied",nocopy:"Could not copy",again:"Retake the test",
+note:"Source: Beatley, T. (2011). Biophilic Cities: Integrating Nature into Urban Design and Planning. Island Press. The Istanbul examples are not from the book but compiled from press and academic sources; claims made by organizations are attributed as such. The book presents rising property values as a benefit of green space (p. 7–8); the question of whom that rise pushes out is our own addition to the presentation.",
+among:"Among everyone who took the test",noapi:"Live statistics are not connected yet. The README explains how to set up the database.",loading:"Loading…",fail:"Statistics could not be loaded right now.",
+s1:"{tot} people have taken the test. {same} got “{name}” like you ({p}%, including you).",s2:"On the wildness axis, {p}% of participants are less wild than you.",s3:"On the daily-nature axis, {p}% are less daily than you.",s4:"{dim}: {p}th percentile.",s5:"Most common results: {list}.",
+shareT:"In Istanbul I got “{name}”. {tag} Which one are you?",axW:["Designed","Wild"],axD:["Escape","Daily"],
+dim:{K:"Conditions and infrastructure",E:"Activities",B:"Knowledge and curiosity",Y:"Institutions and governance"}}
+};
+var L="tr";
+try{var sv=localStorage.getItem("lang");L=(sv==="en"||sv==="tr")?sv:((navigator.language||"").slice(0,2)==="tr"?"tr":"en")}catch(e){L=(navigator.language||"").slice(0,2)==="tr"?"tr":"en"}
+function t(k){return UI[L][k]}
+function f(str,o){return str.replace(/\{(\w+)\}/g,function(_,k){return o[k]})}
+function Qs(){return L==="en"?QE:Q}
+function Rs(){return L==="en"?RE:R}
+var i=0,s,locked,hist=[],ord=[],scr="intro",curKey="",curPl=null,stState={m:"noapi"},shareDone=false;
+function $(id){return document.getElementById(id)}
+function show(id){scr=id;["intro","quiz","out"].forEach(function(x){$(x).hidden=x!==id});window.scrollTo(0,0)}
+function shuffle(a){for(var n=a.length-1;n>0;n--){var j=Math.floor(Math.random()*(n+1)),x=a[n];a[n]=a[j];a[j]=x}return a}
+function backBtn(){var b=$("back");b.hidden=!(i>0||locked);b.textContent=locked?t("chg"):t("prev")}
+function render(){
+ var q=Qs()[i],n=q.length-4,h=hist[i];
+ if(!ord[i])ord[i]=shuffle(Array.apply(null,Array(n)).map(function(_,k){return k}));
+ locked=!!h;
+ $("meta").textContent=t("q")+(i+1)+t("of")+Q.length;$("q").textContent=q[1];
+ var box=$("opts");box.innerHTML="";
+ ord[i].forEach(function(ix){var b=document.createElement("button");b.className="opt";b.textContent=q[4+ix];
+  if(h){b.disabled=true;if(h.n===ix)b.classList.add("sel")}
+  else b.onclick=function(){if(locked)return;hist[i]={n:ix};render();var nb=$("fact").lastChild;if(nb&&nb.focus)nb.focus()};
+  box.appendChild(b)});
+ var fb=$("fact");fb.innerHTML="";
+ if(h){fb.hidden=false;
+  var d=document.createElement("div");d.className="fact";d.innerHTML="<b>"+t("book")+"</b>"+q[2]+"<small>"+q[3]+"</small>";fb.appendChild(d);
+  var nx=document.createElement("button");nx.className="go";nx.textContent=(i+1<Q.length)?t("next"):t("see");
+  nx.onclick=function(){i++;grow();i<Q.length?render():finish()};fb.appendChild(nx)}
+ else fb.hidden=true;
+ backBtn();
+}
+function grow(){$("grown").setAttribute("d","M0 46 H"+Math.round(600*i/Q.length))}
+function goBack(){
+ if(hist[i]){hist[i]=null;render()}
+ else if(i>0){i--;hist[i]=null;grow();render()}
+}
+function calc(){
+ s={d:{K:0,E:0,B:0,Y:0},w:0,dd:0,seq:[]};
+ hist.forEach(function(c,ix){if(!c)return;var ty=Q[ix][0];
+  if(ty==="F"){var k="KEBY"[c.n];s.d[k]++;if(s.seq.indexOf(k)<0)s.seq.push(k)}
+  else{var v=[1,0,-1][c.n];if(ty==="W")s.w+=v;else s.dd+=v}});
+}
+function bar(a,b,pos){return "<div class=\"r\"><span>"+a+"</span><span>"+b+"</span></div><div class=\"bar\"><b style=\"left:"+pos+"%\"></b></div>"}
+function finish(){
+ calc();
+ var idx=function(k){var n=s.seq.indexOf(k);return n<0?9:n};
+ var ord2=["K","E","B","Y"].sort(function(a,b){return s.d[b]-s.d[a]||idx(a)-idx(b)});
+ var wild=s.w>=0?1:0,day=s.dd>=0?1:0,vr=(ord2[1]==="E"||ord2[1]==="Y")?"b":"a";
+ curKey=ord2[0]+wild+day+vr;
+ curPl={r:curKey,w:s.w,d:s.dd,k:s.d.K,e:s.d.E,b:s.d.B,y:s.d.Y,l:L};
+ show("out");
+ stState=API?{m:"loading"}:{m:"noapi"};
+ drawResult();
+ if(API)postStats();
+}
+function drawResult(){
+ var r=Rs()[curKey],h="<h2>"+r[0]+"</h2><div class=\"tag\">"+r[1]+"</div><p>"+r[2]+"</p><div class=\"ax\">";
+ ["K","E","B","Y"].forEach(function(k){var v=Math.round(s.d[k]/14*100);h+="<div class=\"r\"><span>"+t("dim")[k]+"</span><span>"+v+"%</span></div><div class=\"bar\"><i style=\"width:"+v+"%\"></i></div>"});
+ h+=bar(t("axW")[0],t("axW")[1],Math.round((s.w+6)/12*100))+bar(t("axD")[0],t("axD")[1],Math.round((s.dd+3)/6*100))+"</div>";
+ h+="<h3>"+t("fromBook")+"</h3><p>"+r[3]+"</p><h3>"+t("inIst")+"</h3><p>"+r[4]+"</p><h3>"+t("advice")+"</h3><p>"+r[5]+"</p><div class=\"last\">"+t("last")+"</div>";
+ $("card").innerHTML=h;$("note").textContent=t("note");drawStats();
+}
+function pct(d,v){var tot=0,b=0,e=0;Object.keys(d||{}).forEach(function(k){var n=+d[k];tot+=n;if(+k<v)b+=n;else if(+k===v)e+=n});return tot?Math.round((b+e/2)/tot*100):0}
+function drawStats(){
+ var box=$("stats");box.innerHTML="";
+ function put(x,b){var e=document.createElement(b?"b":"p");e.textContent=x;box.appendChild(e)}
+ put(t("among"),true);
+ if(stState.m==="noapi"){put(t("noapi"));return}
+ if(stState.m==="loading"){put(t("loading"));return}
+ if(stState.m==="fail"){put(t("fail"));return}
+ var st=stState.st,Rr=Rs(),same=(st.byResult&&st.byResult[curKey])||0,tot=st.total||0;
+ put(f(t("s1"),{tot:tot,name:Rr[curKey][0],same:same,p:Math.round(same/Math.max(tot,1)*100)}));
+ put(f(t("s2"),{p:pct(st.dist.w,curPl.w)}));put(f(t("s3"),{p:pct(st.dist.d,curPl.d)}));
+ ["K","E","B","Y"].forEach(function(k){put(f(t("s4"),{dim:t("dim")[k],p:pct(st.dist[k],curPl[k.toLowerCase()])}))});
+ var top=Object.keys(st.byResult||{}).filter(function(k){return Rr[k]}).sort(function(a,b){return st.byResult[b]-st.byResult[a]}).slice(0,3);
+ if(top.length)put(f(t("s5"),{list:top.map(function(k){return Rr[k][0]+" ("+st.byResult[k]+")"}).join(", ")}));
+}
+function postStats(){
+ var ctl=new AbortController(),tm=setTimeout(function(){ctl.abort()},8000);
+ fetch(API+"/api/submit",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(curPl),signal:ctl.signal})
+ .then(function(){return fetch(API+"/api/stats",{signal:ctl.signal})}).then(function(r){return r.json()})
+ .then(function(st){clearTimeout(tm);stState={m:"ok",st:st};if(scr==="out")drawStats()})
+ .catch(function(){stState={m:"fail"};if(scr==="out")drawStats()});
+}
+function applyUI(){
+ document.documentElement.lang=L;document.title=t("title");
+ $("h1").innerHTML=t("h1");$("lead").textContent=t("lead");$("start").textContent=t("start");$("foot0").innerHTML=t("foot0");
+ $("share").textContent=t("share");$("again").textContent=t("again");
+ $("l-tr").className="sec"+(L==="tr"?" on":"");$("l-en").className="sec"+(L==="en"?" on":"");
+ $("l-tr").setAttribute("aria-pressed",L==="tr");$("l-en").setAttribute("aria-pressed",L==="en");
+}
+function setLang(l){
+ L=l;try{localStorage.setItem("lang",l)}catch(e){}
+ applyUI();
+ if(scr==="quiz")render();else if(scr==="out")drawResult();
+}
+$("l-tr").onclick=function(){setLang("tr")};$("l-en").onclick=function(){setLang("en")};
+$("start").onclick=function(){i=0;hist=[];ord=[];$("grown").setAttribute("d","M0 46 H0");show("quiz");render()};
+$("back").onclick=goBack;
+$("again").onclick=function(){show("intro")};
+$("share").onclick=function(){
+ var r=Rs()[curKey],tx=f(t("shareT"),{name:r[0],tag:r[1]});
+ try{if(navigator.share){navigator.share({text:tx,url:location.href}).catch(function(){});return}}catch(e){}
+ try{navigator.clipboard.writeText(tx+" "+location.href).then(function(){$("share").textContent=t("copied")})}catch(e){$("share").textContent=t("nocopy")}
+};
+applyUI();
+</script>
+</body>
+</html>
